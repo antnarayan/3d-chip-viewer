@@ -5,6 +5,7 @@ import { createExplode } from "./explode.js";
 import { describeLayer, stepSelection } from "./identify.js";
 import { layerNote } from "./layer-notes.js";
 import { niceFloor, settle } from "./motion.js";
+import { progressText } from "./progress.js";
 import { createRuler } from "./ruler.js";
 import { ISO_DIR, PERSPECTIVE_DIR, createView } from "./view.js";
 
@@ -392,7 +393,7 @@ new GLTFLoader().load(
     select(null);
   },
   (progress) => {
-    if (progress.total) statusEl.textContent = `Loading model… ${Math.round((100 * progress.loaded) / progress.total)}%`;
+    statusEl.textContent = progressText(progress.loaded);
   },
   (error) => {
     statusEl.textContent = "Could not load the model. Run: npm run model";

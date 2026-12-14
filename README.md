@@ -89,7 +89,7 @@ The command prints a per-layer table of polygon and triangle counts. Run it with
 
 ```bash
 cd converter && ../.venv/bin/pytest   # 49 tests
-cd viewer && npm test                 # 24 tests
+cd viewer && npm test                 # 26 tests
 ```
 
 Every converter function has unit tests. For example, a 1×1 µm square must extrude to 12 triangles with a volume of 1 × thickness.

@@ -11,13 +11,13 @@ The included design is `spm`, a 32-bit serial-parallel multiplier. LibreLane run
 
 | | |
 |---|---|
-| ![Isometric view with met1 selected and its info card open](docs/images/isometric.png) | **Isometric view, met1 selected.** The other layers fade back, and the card lists the layer's GDS number, height, thickness and polygon count. The ruler and scale bar are in microns. |
+| ![Isometric view with met1 selected and its info card open](docs/images/isometric.png) | **Isometric view, met1 selected.** The other layers fade back. The card explains what the layer does, links the layers it connects to, and lists its GDS number, height, thickness and polygon count. The ruler and scale bar are in microns. |
 
 ## Features
 
 - **True-scale process stack.** Each layer sits at its real height and thickness from the SKY130 PDK. A z-exaggeration slider stretches the stack vertically so thin layers are easier to see.
 - **Exploded view.** Press <kbd>Space</kbd> and the layers spread apart on staggered springs, top layer first. Press it again and they close back up, bottom first.
-- **Click to identify.** Click the chip or a layer name to open its info card. Use <kbd>↑</kbd> and <kbd>↓</kbd> to step through the stack.
+- **Click to identify.** Click the chip or a layer name to open its info card: what the layer does, why it matters, and chips for the layers it connects to (click one to jump there). Use <kbd>↑</kbd> and <kbd>↓</kbd> to step through the stack.
 - **Views.** Switch between perspective and isometric (<kbd>I</kbd>), fit the view to the chip (<kbd>F</kbd>), and toggle edge outlines and the micron ruler.
 - **Comfort.** Light and dark themes, a collapsible panel for phones, and reduced motion when the OS asks for it.
 
@@ -40,6 +40,8 @@ For `spm`, the converter turns 51,315 GDS polygons into 36,604 merged shapes and
 The viewer (`viewer/`) is plain Vite and Three.js. It only renders while something is moving. The motion code (springs, camera glides, scale-bar rounding) is in small modules with their own unit tests.
 
 ## Layer stack
+
+For what each layer does and how they connect, see **[docs/layers.md](docs/layers.md)**.
 
 Heights and thicknesses come from SkyWater's SKY130 metal stack diagram, cross-checked against the Magic tech file. They live only in `layermap.json`, never in code.
 
@@ -87,7 +89,7 @@ The command prints a per-layer table of polygon and triangle counts. Run it with
 
 ```bash
 cd converter && ../.venv/bin/pytest   # 49 tests
-cd viewer && npm test                 # 19 tests
+cd viewer && npm test                 # 24 tests
 ```
 
 Every converter function has unit tests. For example, a 1×1 µm square must extrude to 12 triangles with a volume of 1 × thickness.

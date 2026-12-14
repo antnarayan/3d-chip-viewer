@@ -3,6 +3,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
 import { createExplode } from "./explode.js";
 import { describeLayer, stepSelection } from "./identify.js";
+import { layerNote } from "./layer-notes.js";
 import { niceFloor, settle } from "./motion.js";
 import { createRuler } from "./ruler.js";
 import { ISO_DIR, PERSPECTIVE_DIR, createView } from "./view.js";
@@ -215,6 +216,23 @@ function showCard(mesh, point) {
   const { title, rows } = describeLayer(mesh.userData, point);
   card.querySelector(".title").textContent = title;
   card.querySelector(".swatch").style.background = `#${mesh.userData.baseColor.getHexString()}`;
+  const note = layerNote(title);
+  card.querySelector(".does").textContent = note?.does ?? "";
+  card.querySelector(".why").textContent = note?.why ?? "";
+  card.querySelector(".connects").hidden = !note;
+  // One chip per directly connected layer; clicking it moves the selection there.
+  card.querySelector(".chips").replaceChildren(...(note?.connects ?? []).flatMap((name) => {
+    const index = meshes.findIndex((m) => m.userData.layer === name);
+    if (index < 0) return [];
+    const chip = document.createElement("button");
+    chip.type = "button";
+    const swatch = document.createElement("span");
+    swatch.className = "swatch";
+    swatch.style.background = `#${meshes[index].userData.baseColor.getHexString()}`;
+    chip.append(swatch, name);
+    chip.addEventListener("click", () => select(index));
+    return [chip];
+  }));
   card.querySelector("dl").replaceChildren(...rows.flatMap(([label, value]) => {
     const dt = document.createElement("dt");
     const dd = document.createElement("dd");
